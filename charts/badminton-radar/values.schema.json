@@ -11,6 +11,7 @@
       "properties": {
         "apiRepository": {"type": "string", "minLength": 1},
         "webRepository": {"type": "string", "minLength": 1},
+        "workerRepository": {"type": "string", "minLength": 1},
         "tag": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
         "pullPolicy": {"type": "string", "enum": ["Always", "IfNotPresent", "Never"]}
       }

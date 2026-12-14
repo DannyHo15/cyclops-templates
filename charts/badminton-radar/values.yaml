@@ -4,6 +4,7 @@ existingSecret: badminton-radar-secrets
 image:
   apiRepository: ghcr.io/dannyho15/badminton-radar-api
   webRepository: ghcr.io/dannyho15/badminton-radar-web
+  workerRepository: ghcr.io/dannyho15/badminton-radar-worker
   tag: sha-0000000
   pullPolicy: IfNotPresent
 
