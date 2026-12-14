@@ -1,3 +1,5 @@
+{{- /* The worker has its own image (Playwright); unset, it falls back to the api image. */ -}}
+{{- $workerRepository := .Values.image.workerRepository | default .Values.image.apiRepository -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -23,7 +25,7 @@ spec:
         fsGroup: 1001
       initContainers:
         - name: wait-for-migrations
-          image: "{{ .Values.image.apiRepository }}:{{ .Values.image.tag }}"
+          image: "{{ $workerRepository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command: ["sh", "-ec"]
           args:
@@ -39,7 +41,7 @@ spec:
                 name: {{ .Values.existingSecret }}
       containers:
         - name: worker
-          image: "{{ .Values.image.apiRepository }}:{{ .Values.image.tag }}"
+          image: "{{ $workerRepository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command: ["python", "-m", "app.worker.run_worker"]
           envFrom:
