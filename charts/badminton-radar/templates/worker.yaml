@@ -59,14 +59,7 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
-            - name: dshm
-              mountPath: /dev/shm
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: {{ .Values.name }}-data
-        # Chromium needs a larger /dev/shm than the 64Mi default; counts against the memory limit.
-        - name: dshm
-          emptyDir:
-            medium: Memory
-            sizeLimit: 512Mi
