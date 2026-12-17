@@ -13,6 +13,11 @@
       "minimum": 1,
       "default": 1
     },
+    "strategy": {
+      "type": "string",
+      "description": "Deployment strategy; omit for the Kubernetes default (RollingUpdate). Use Recreate with a ReadWriteOnce PVC",
+      "enum": ["RollingUpdate", "Recreate"]
+    },
     "image": {
       "type": "object",
       "properties": {
