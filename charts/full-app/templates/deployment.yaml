@@ -6,6 +6,10 @@ metadata:
     app: {{ .Values.name }}
 spec:
   replicas: {{ .Values.replicas }}
+  {{- with .Values.strategy }}
+  strategy:
+    type: {{ . }}
+  {{- end }}
   selector:
     matchLabels:
       app: {{ .Values.name }}
